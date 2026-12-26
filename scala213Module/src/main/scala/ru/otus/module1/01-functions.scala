@@ -23,7 +23,6 @@ object functions {
   sum3(3, 5) // 8
 
 
-
   /**
    * Реализовать метод sum, которая будет суммировать 2 целых числа и выдавать результат
    */
@@ -67,34 +66,41 @@ object functions {
 
 
   /**
-   *  Задание 1. Написать ф-цию метод isEven, которая будет вычислять является ли число четным
+   * Задание 1. Написать ф-цию метод isEven, которая будет вычислять является ли число четным
    */
-
+  def isEven(x: Int): Boolean = (x % 2) == 0
 
 
   /**
    * Задание 2. Написать ф-цию метод isOdd, которая будет вычислять является ли число нечетным
    */
+  def isOdd(x: Int): Boolean = (x % 2) != 0
 
 
   /**
    * Задание 3. Написать ф-цию метод filterEven, которая получает на вход массив чисел и возвращает массив тех из них,
    * которые являются четными
    */
-
-
+  def filterEven(array: Array[Int]): Array[Int] = filterNumber(array, isEven)
 
   /**
    * Задание 4. Написать ф-цию метод filterOdd, которая получает на вход массив чисел и возвращает массив тех из них,
    * которые являются нечетными
    */
-
+  def filterOdd(array: Array[Int]): Array[Int] = filterNumber(array, isOdd)
 
   /**
    * return statement
    *
    */
 
+  private def filterNumber(array: Array[Int], predicate: Int => Boolean): Array[Int] = {
+    val newArray = new Array[Int](array.length);
+    for (item <- array) {
+      if (predicate(item)) newArray.apply(item)
+    }
+    newArray
+  }
   // Currying
 
 }
